@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Запрошення на хрестини — Мії</title>
+
+  <!-- Google Fonts: Jost (300, 400, 500) та Great Vibes (з підтримкою кирилиці) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap&subset=cyrillic"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --rose-paper: #FAF5F2;
+      --rose-paper-deep: #F3E6E0;
+      --rose-ink: #5E4845;
+      --rose-ink-soft: #856E6A;
+      --rose-line: #D8C3BC;
+      --rose-grad-from: #B88E84;
+      --rose-grad-mid: #D7A899;
+      --rose-grad-to: #EBD2C5;
+
+      --font-jost: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Great Vibes', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--rose-paper);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-jost);
+      background-color: var(--rose-paper);
+      color: var(--rose-ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Блокування прокрутки, поки відкрито стартовий екран */
+    body.is-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    /* Типографічні утиліти в стилі оригіналу */
+    .rose-caps {
+      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      margin-right: -0.24em;
+      color: var(--rose-ink-soft);
+    }
+
+    .rose-figure {
+      font-family: var(--font-jost);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--rose-ink);
+    }
+
+    .rose-title {
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(2.7rem, 11vw, 3.6rem);
+      line-height: 1.25;
+      color: var(--rose-ink);
+      padding: 0.25em 0.4em;
+    }
+
+    .rose-arch {
+      border-radius: 160px 160px 0 0;
+    }
+
+    /* Плавний перехід фону між Hero та Location */
+    .bg-rose-cream {
+      background-color: var(--rose-paper);
+      background-image: linear-gradient(
+        to bottom,
+        var(--rose-paper-deep) 0px,
+        #F5EAE5 100px,
+        #F7EEEA 210px,
+        #F9F2EE 330px,
+        var(--rose-paper) 480px
+      );
+    }
+
+    /* Стартовий екран-конверт */
+    #entry-overlay {
+      background-image:
+        radial-gradient(120% 80% at 50% 40%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 65%),
+        linear-gradient(180deg, var(--rose-paper) 0%, var(--rose-paper-deep) 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s ease;
+    }
+
+    #entry-overlay.is-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Анімація появи елементів Hero після відкриття запрошення */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-opened .hero-anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-delay-1 { transition-delay: 0.12s; }
+    .hero-delay-2 { transition-delay: 0.30s; }
+    .hero-delay-3 { transition-delay: 0.48s; }
+    .hero-delay-4 { transition-delay: 0.66s; }
+    .hero-delay-5 { transition-delay: 0.84s; }
+    .hero-delay-6 { transition-delay: 1.05s; }
+
+    /* Анімація появи при скролі (IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Кнопка еквалайзера */
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 9999px;
+      background-color: var(--rose-ink);
+      transition: height 0.25s ease, opacity 0.25s ease;
+    }
+
+    .music-btn.is-paused .eq-bar {
+      height: 5px !important;
+      animation: none !important;
+      opacity: 0.45;
+    }
+
+    .music-btn.is-playing .eq-bar-1 {
+      animation: eqBounce1 1.05s ease-in-out infinite;
+    }
+
+    .music-btn.is-playing .eq-bar-2 {
+      animation: eqBounce2 0.85s ease-in-out infinite;
+    }
+
+    .music-btn.is-playing .eq-bar-3 {
+      animation: eqBounce3 1.15s ease-in-out infinite;
+    }
+
+    @keyframes eqBounce1 {
+      0%, 100% { height: 6px; }
+      50% { height: 14px; }
+    }
+
+    @keyframes eqBounce2 {
+      0%, 100% { height: 14px; }
+      50% { height: 6px; }
+    }
+
+    @keyframes eqBounce3 {
+      0%, 100% { height: 8px; }
+      45% { height: 15px; }
+      75% { height: 5px; }
+    }
+
+    /* Легке дихання бантика на стартовому екрані */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .bow-float {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    /* Плавне похитування стрілочки вниз на ПК */
+    @keyframes arrowBounce {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateY(6px);
+        opacity: 1;
+      }
+    }
+
+    .scroll-arrow-anim {
+      animation: arrowBounce 2.2s ease-in-out infinite;
+    }
+
+    /* =========================================================
+       РЕАЛІСТИЧНІ ШОВКОВІ ГРАДІЄНТИ ДЛЯ КОЛІРНИХ КІЛ DRESS CODE
+       ========================================================= */
+    .silk-circle {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      border: 3px solid var(--rose-paper);
+      box-shadow: 0 10px 24px -10px rgba(94, 72, 69, 0.48),
+                  inset 0 2px 6px rgba(255, 255, 255, 0.7),
+                  inset 0 -4px 10px rgba(94, 72, 69, 0.12);
+      width: min(88px, calc(0.25 * (min(100vw, 460px) - 2px)));
+      height: min(88px, calc(0.25 * (min(100vw, 460px) - 2px)));
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s ease;
+    }
+
+    .silk-circle::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background:
+        radial-gradient(120% 70% at 22% 18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 50%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.06) 62%, rgba(255, 255, 255, 0.42) 85%, rgba(0, 0, 0, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    .silk-white {
+      background:
+        radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f2f3 40%, #d8dadb 72%, #f8f8f8 100%),
+        linear-gradient(125deg, #ffffff 0%, #e4e5e7 32%, #ffffff 54%, #cfd1d3 78%, #f5f5f5 100%);
+    }
+
+    .silk-milk {
+      background:
+        radial-gradient(circle at 28% 24%, #fffdf8 0%, #f4ede0 42%, #ded2be 74%, #faf5eb 100%),
+        linear-gradient(130deg, #fffcf5 0%, #e7dcc8 35%, #fcf8ef 58%, #d5c6ae 82%, #f7f1e5 100%);
+    }
+
+    .silk-pink {
+      background:
+        radial-gradient(circle at 32% 24%, #ffeff0 0%, #f2c3c6 42%, #d59196 74%, #fae0e2 100%),
+        linear-gradient(128deg, #ffe8ea 0%, #e4a6aa 34%, #fce0e2 56%, #c88086 80%, #f6cfd2 100%);
+    }
+
+    .silk-blush {
+      background:
+        radial-gradient(circle at 30% 24%, #f4dce0 0%, #cfa1a6 44%, #9c6a70 76%, #e4c1c6 100%),
+        linear-gradient(132deg, #ecd0d4 0%, #b7858b 34%, #e5c3c8 56%, #8e5d63 82%, #cfa2a7 100%);
+    }
+
+    /* Адаптація для ПК та планшетів (min-width: 768px) */
+    @media (min-width: 768px) {
+      .silk-circle {
+        width: 112px;
+        height: 112px;
+      }
+
+      .silk-circle:hover {
+        transform: translateY(-6px) scale(1.04);
+        z-index: 20;
+        box-shadow: 0 18px 32px -12px rgba(94, 72, 69, 0.55),
+                    inset 0 2px 8px rgba(255, 255, 255, 0.8);
+      }
+
+      .desktop-arch-card {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.45s ease,
+                    border-color 0.45s ease;
+      }
+
+      .desktop-arch-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 45px -24px rgba(94, 72, 69, 0.25);
+        border-color: var(--rose-grad-from);
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <!-- Підключення фонової музики (покладіть music.mp3 поруч із index.html) -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       СТАРТОВИЙ ЕКРАН (КОНВЕРТ ДЛЯ ГАРАНТОВАНОГО ЗАПУСКУ МУЗИКИ)
+       ========================================================= -->
+  <div
+    id="entry-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center px-6 text-center"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Відкрити запрошення"
+  >
+    <!-- На мобільному займає весь простір, на ПК — витончена картка-конверт із рамкою -->
+    <div
+      class="relative flex w-full max-w-[360px] flex-col items-center py-10 px-6 md:max-w-[440px] md:rounded-sm md:border md:border-[var(--rose-line)] md:bg-white/45 md:px-12 md:py-14 md:shadow-[0_24px_60px_-28px_rgba(94,72,69,0.22)] md:backdrop-blur-md"
+    >
+      <!-- Делікатна внутрішня рамка на ПК -->
+      <span
+        class="pointer-events-none hidden md:block absolute inset-2.5 border border-[var(--rose-line)]/50"
+        aria-hidden="true"
+      ></span>
+
+      <!-- Мінімалістичний бантик SVG -->
+      <div class="bow-float mb-6">
+        <svg
+          class="w-[74px] text-[var(--rose-grad-from)]"
+          viewBox="0 0 64 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M32 15 C25 4, 11 2, 10 10 C9.5 17, 20 19, 32 15 Z"></path>
+          <path d="M32 15 C39 4, 53 2, 54 10 C54.5 17, 44 19, 32 15 Z"></path>
+          <path d="M30.8 16.5 C29 21, 27.5 24.5, 22 30.5"></path>
+          <path d="M33.2 16.5 C35 21, 36.5 24.5, 42 30.5"></path>
+          <ellipse cx="32" cy="15.2" rx="2.4" ry="2.8"></ellipse>
+        </svg>
+      </div>
+
+      <p
+        class="uppercase text-[var(--rose-ink-soft)]"
+        style="font-weight: 500; font-size: 0.7rem; letter-spacing: 0.3em; margin-right: -0.3em;"
+      >
+        Запрошення на хрестини
+      </p>
+
+      <p
+        class="leading-[1.15] text-[var(--rose-ink)]"
+        style="
+          font-family: var(--font-script);
+          font-size: clamp(3.4rem, 15vw, 4.6rem);
+          margin-top: 0.35rem;
+          padding: 0.25em 0.6em 0.15em;
+        "
+      >
+        Мії
+      </p>
+
+      <button
+        id="open-invitation-btn"
+        type="button"
+        class="relative z-10 mt-7 inline-flex items-center justify-center rounded-full border border-[var(--rose-line)] bg-white/80 px-8 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.26em] text-[var(--rose-ink)] shadow-[0_10px_28px_-12px_rgba(94,72,69,0.28)] backdrop-blur-sm transition-all duration-300 hover:border-[var(--rose-grad-from)] hover:bg-white hover:shadow-[0_14px_32px_-10px_rgba(94,72,69,0.35)] active:scale-[0.97]"
+      >
+        ВІДКРИТИ ЗАПРОШЕННЯ
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ФІКСОВАНА КНОПКА МУЗИКИ (ЕКВАЛАЙЗЕР У ПРАВОМУ ВЕРХНЬОМУ КУТІ)
+       ========================================================= -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    aria-label="Увімкнути або вимкнути музику"
+    class="music-btn is-paused fixed right-4 top-4 md:right-8 md:top-8 z-40 flex h-[44px] w-[44px] md:h-[48px] md:w-[48px] items-center justify-center rounded-full border border-[var(--rose-line)] bg-white/80 shadow-[0_6px_18px_rgba(94,72,69,0.12)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[var(--rose-grad-from)] hover:bg-white active:scale-95"
+  >
+    <span class="flex h-[16px] items-end justify-center gap-[3.5px]" aria-hidden="true">
+      <span class="eq-bar eq-bar-1 h-[8px]"></span>
+      <span class="eq-bar eq-bar-2 h-[14px]"></span>
+      <span class="eq-bar eq-bar-3 h-[10px]"></span>
+    </span>
+  </button>
+
+  <!-- =========================================================
+       ОСНОВНИЙ КОНТЕНТ ЗАПРОШЕННЯ
+       ========================================================= -->
+  <main class="w-full">
+
+    <!-- =======================================================
+         СЕКЦІЯ 1: ГОЛОВНИЙ ЕКРАН (HERO)
+         ======================================================= -->
+    <section class="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--rose-paper)] py-16 md:py-20">
+      <!-- Радіальне світло по центру та м'який вертикальний градієнт -->
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="
+          background-image:
+            radial-gradient(120% 80% at 50% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 60%),
+            linear-gradient(180deg, var(--rose-paper) 0%, var(--rose-paper-deep) 100%);
+        "
+      ></div>
+
+      <!-- Тонка декоративна внутрішня рамка листівки (лише на ПК/планшетах) -->
+      <div
+        class="pointer-events-none hidden md:block absolute inset-6 lg:inset-8 border border-[var(--rose-line)]/55"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Центральна композиція -->
+      <div class="relative z-10 flex w-full max-w-[460px] md:max-w-[640px] flex-col items-center px-8 text-center text-[var(--rose-ink)]">
+
+        <!-- Заголовок "hello" + "baby" -->
+        <div class="hero-anim hero-delay-1 relative inline-flex flex-col items-end">
+          <span
+            class="relative z-10 block leading-none text-[var(--rose-ink)]"
+            style="
+              font-family: var(--font-script);
+              font-size: clamp(3rem, 14vw, 5.4rem);
+              margin-bottom: -0.18em;
+              padding-top: 0.35em;
+              margin-top: -0.35em;
+              padding-bottom: 0.1em;
+              padding-left: 0.25em;
+              padding-right: 0.08em;
+              margin-right: 0.02em;
+            "
+          >
+            hello
+          </span>
+          <h1
+            class="block lowercase leading-[0.95]"
+            style="
+              font-family: var(--font-jost);
+              font-weight: 400;
+              font-size: clamp(4.8rem, 24vw, 9.2rem);
+              letter-spacing: -0.01em;
+              color: transparent;
+              background-image: linear-gradient(90deg, var(--rose-grad-from) 0%, var(--rose-grad-mid) 55%, var(--rose-grad-to) 100%);
+              -webkit-background-clip: text;
+              background-clip: text;
+            "
+          >
+            baby
+          </h1>
+        </div>
+
+        <!-- Підзаголовок -->
+        <p
+          class="hero-anim hero-delay-2 uppercase text-[var(--rose-ink-soft)]"
+          style="
+            font-weight: 500;
+            font-size: clamp(0.64rem, 2.2vw, 0.82rem);
+            letter-spacing: 0.3em;
+            margin-right: -0.3em;
+            margin-top: clamp(1.5rem, 4.5vh, 2.5rem);
+          "
+        >
+          ЗАПРОШУЄМО НА ХРЕСТИНИ
+        </p>
+
+        <!-- Каліграфічне ім'я донечки -->
+        <p
+          class="hero-anim hero-delay-3 leading-[1.12] text-[var(--rose-ink)]"
+          style="
+            font-family: var(--font-script);
+            font-size: clamp(3.3rem, 13vw, 5rem);
+            margin-top: clamp(0.75rem, 2.5vh, 1.5rem);
+            padding: 0.25em 0.8em 0.12em;
+            margin-left: -0.8em;
+            margin-right: -0.8em;
+          "
+        >
+          Мії
+        </p>
+
+        <!-- Сітка дати і часу (3 колонки: 1fr auto 1fr) -->
+        <div
+          class="hero-anim hero-delay-4 grid w-full max-w-[20rem] md:max-w-[23rem] items-center"
+          style="
+            grid-template-columns: 1fr auto 1fr;
+            column-gap: clamp(1rem, 4vw, 1.8rem);
+            margin-top: clamp(1.2rem, 3.8vh, 2.2rem);
+          "
+        >
+          <!-- Місяць -->
+          <div class="flex flex-col items-stretch">
+            <span class="h-px bg-[var(--rose-line)]"></span>
+            <span
+              class="block py-[0.9em] uppercase leading-none text-[var(--rose-ink-soft)]"
+              style="
+                font-weight: 500;
+                font-size: clamp(0.64rem, 2.2vw, 0.8rem);
+                letter-spacing: 0.24em;
+                margin-right: -0.24em;
+              "
+            >
+              СІЧНЯ
+            </span>
+            <span class="h-px bg-[var(--rose-line)]"></span>
+          </div>
+
+          <!-- Число -->
+          <span
+            class="leading-none text-[var(--rose-ink)]"
+            style="
+              font-weight: 300;
+              font-size: clamp(2.6rem, 10vw, 4rem);
+              letter-spacing: -0.01em;
+            "
+          >
+            09
+          </span>
+
+          <!-- Час -->
+          <div class="flex flex-col items-stretch">
+            <span class="h-px bg-[var(--rose-line)]"></span>
+            <span
+              class="block py-[0.9em] uppercase leading-none text-[var(--rose-ink-soft)]"
+              style="
+                font-weight: 500;
+                font-size: clamp(0.64rem, 2.2vw, 0.8rem);
+                letter-spacing: 0.24em;
+                margin-right: -0.24em;
+              "
+            >
+              12:00
+            </span>
+            <span class="h-px bg-[var(--rose-line)]"></span>
+          </div>
+        </div>
+
+        <!-- Локація внизу першого екрану -->
+        <div
+          class="hero-anim hero-delay-5 flex flex-col items-center uppercase text-[var(--rose-ink-soft)]"
+          style="margin-top: clamp(1.4rem, 4vh, 2.3rem);"
+        >
+          <span
+            style="
+              font-weight: 500;
+              font-size: clamp(0.62rem, 2.1vw, 0.8rem);
+              letter-spacing: 0.22em;
+              margin-right: -0.22em;
+            "
+          >
+            ЦЕРКВА СВ. АРХІСТРАТИГА МИХАЇЛА
+          </span>
+          <span
+            style="
+              font-weight: 500;
+              font-size: clamp(0.6rem, 2vw, 0.76rem);
+              letter-spacing: 0.3em;
+              margin-right: -0.3em;
+              margin-top: 0.65em;
+            "
+          >
+            ТЕРНОПІЛЬ
+          </span>
+        </div>
+      </div>
+
+      <!-- Мінімалістична стрілочка вниз по центру (відображається на ПК) -->
+      <div class="hidden md:flex justify-center absolute inset-x-0 bottom-10 z-10 pointer-events-none">
+        <a
+          href="#location-section"
+          aria-label="Перейти до локацій"
+          class="hero-anim hero-delay-6 pointer-events-auto inline-flex h-10 w-10 items-center justify-center text-[var(--rose-ink-soft)] hover:text-[var(--rose-ink)] transition-colors duration-300"
+        >
+          <svg
+            class="scroll-arrow-anim h-6 w-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ОБГОРТКА НИЖНІХ СЕКЦІЙ З ПЛАВНИМ ПЕРЕХОДОМ ФОНУ
+         ======================================================= -->
+    <div class="bg-rose-cream">
+
+      <!-- =====================================================
+           СЕКЦІЯ 2: ПРИВІТАННЯ ТА LOCATION
+           ===================================================== -->
+      <section id="location-section" class="w-full pt-6 md:pt-14">
+        <div class="mx-auto max-w-[540px] px-8 pt-2 text-center">
+          <!-- Бантик + Дорогі гості -->
+          <div class="reveal">
+            <svg
+              class="mx-auto mb-7 w-[84px] md:w-[92px] text-[var(--rose-grad-from)]"
+              viewBox="0 0 64 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M32 15 C25 4, 11 2, 10 10 C9.5 17, 20 19, 32 15 Z"></path>
+              <path d="M32 15 C39 4, 53 2, 54 10 C54.5 17, 44 19, 32 15 Z"></path>
+              <path d="M30.8 16.5 C29 21, 27.5 24.5, 22 30.5"></path>
+              <path d="M33.2 16.5 C35 21, 36.5 24.5, 42 30.5"></path>
+              <ellipse cx="32" cy="15.2" rx="2.4" ry="2.8"></ellipse>
+            </svg>
+            <h3 class="rose-caps !text-[1.05rem] md:!text-[1.15rem] !tracking-[0.3em] !text-[var(--rose-ink)] mb-4">
+              ДОРОГІ ГОСТІ!
+            </h3>
+          </div>
+
+          <p class="reveal mx-auto max-w-[300px] md:max-w-[420px] text-[0.95rem] md:text-[1.02rem] leading-[1.85] text-[var(--rose-ink-soft)]">
+            Запрошуємо вас розділити з нами радість хрещення нашої донечки
+          </p>
+
+          <h2 class="reveal rose-title mt-10 md:mt-14 mb-6 md:mb-10 text-center">
+            Location
+          </h2>
+        </div>
+
+        <!-- МОБІЛЬНА ВЕРСІЯ (< 768px): ОДНА ВЕРТИКАЛЬНА АРКА -->
+        <div class="px-7 pb-16 md:hidden">
+          <div class="reveal rose-arch mx-auto w-full max-w-[320px] border border-[var(--rose-line)] bg-white/45 px-7 pt-16 pb-11 text-center">
+
+            <!-- Блок 1: Таїнство хрещення -->
+            <div class="flex flex-col items-center">
+              <p class="rose-caps">ТАЇНСТВО ХРЕЩЕННЯ</p>
+              <p class="rose-figure mt-5 text-[2.6rem] leading-none">12:00</p>
+              <p class="rose-caps mt-2.5">09 СІЧНЯ</p>
+
+              <span class="my-6 block h-px w-10 bg-[var(--rose-line)]"></span>
+
+              <p class="text-[0.98rem] font-medium uppercase leading-snug tracking-[0.14em] text-[var(--rose-ink)]">
+                ЦЕРКВА СВ. АРХІСТРАТИГА МИХАЇЛА
+              </p>
+              <p class="mt-2 max-w-[240px] text-[0.88rem] leading-[1.65] text-[var(--rose-ink-soft)]">
+                вул. 15-го Квітня, 1, Тернопіль
+              </p>
+
+              <a
+                href="https://maps.app.goo.gl/XgyQzVpBu2hgoBfVA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rose-caps mt-6 border-b border-[var(--rose-line)] pb-1 !text-[0.66rem] transition-colors duration-300 hover:border-[var(--rose-ink)] hover:!text-[var(--rose-ink)]"
+              >
+                ПРОКЛАСТИ МАРШРУТ
+              </a>
+            </div>
+
+            <!-- Розділювач із маленьким бантиком -->
+            <div class="my-10 flex items-center justify-center gap-3" aria-hidden="true">
+              <span class="h-px flex-1 bg-[var(--rose-line)]"></span>
+              <svg
+                class="w-10 flex-shrink-0 text-[var(--rose-grad-from)]"
+                viewBox="0 0 64 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M32 15 C25 4, 11 2, 10 10 C9.5 17, 20 19, 32 15 Z"></path>
+                <path d="M32 15 C39 4, 53 2, 54 10 C54.5 17, 44 19, 32 15 Z"></path>
+                <path d="M30.8 16.5 C29 21, 27.5 24.5, 22 30.5"></path>
+                <path d="M33.2 16.5 C35 21, 36.5 24.5, 42 30.5"></path>
+                <ellipse cx="32" cy="15.2" rx="2.4" ry="2.8"></ellipse>
+              </svg>
+              <span class="h-px flex-1 bg-[var(--rose-line)]"></span>
+            </div>
+
+            <!-- Блок 2: Святкування -->
+            <div class="flex flex-col items-center">
+              <p class="rose-caps">СВЯТКУВАННЯ</p>
+              <p class="rose-figure mt-5 text-[2.6rem] leading-none">16:00</p>
+              <p class="rose-caps mt-2.5">09 СІЧНЯ</p>
+
+              <span class="my-6 block h-px w-10 bg-[var(--rose-line)]"></span>
+
+              <p class="text-[0.98rem] font-medium uppercase leading-snug tracking-[0.14em] text-[var(--rose-ink)]">
+                РЕСТОРАН «МРІЯ»
+              </p>
+              <p class="mt-2 max-w-[240px] text-[0.88rem] leading-[1.65] text-[var(--rose-ink-soft)]">
+                вул. Грушевського, 5, Великі Бірки
+              </p>
+
+              <a
+                href="https://www.google.com/maps?sca_esv=b1338ee5f76711e0&udm&fvr=1&pvq=CgwvZy8xcHAydmZsZ2QiDgoI0LzRgNGW0Y8QAhgDiQGPKetStbjvwg&lqi=CiDQvNGA0ZbRjyDQstC10LvQuNC60ZYg0LHRltGA0LrQuEjMk5ut1JWAgAhaMBAAGAAYARgCIiDQvNGA0ZbRjyDQstC10LvQuNC60ZYg0LHRltGA0LrQuCoECAIQAJIBCnJlc3RhdXJhbnQ&vet=10CAAQoqAOahcKEwjg4Y6W3NiYAxUAAAAAHQAAAAAQFg..i&cs=1&um=1&ie=UTF-8&fb=1&gl=ua&sa=X&ftid=0x4731cca59fd3896f:0xc2efb8b552eb298f"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rose-caps mt-6 border-b border-[var(--rose-line)] pb-1 !text-[0.66rem] transition-colors duration-300 hover:border-[var(--rose-ink)] hover:!text-[var(--rose-ink)]"
+              >
+                ПРОКЛАСТИ МАРШРУТ
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ДЕСКТОПНА ВЕРСІЯ (>= 768px): ДВІ СИМЕТРИЧНІ АРКИ ПОРУЧ ІЗ БАНТИКОМ ПО ЦЕНТРУ -->
+        <div class="hidden md:block px-8 pb-24">
+          <div
+            class="mx-auto grid max-w-[820px] items-stretch gap-x-8"
+            style="grid-template-columns: 1fr auto 1fr;"
+          >
+            <!-- Ліва арка: Таїнство хрещення -->
+            <div class="reveal desktop-arch-card rose-arch flex flex-col items-center justify-between border border-[var(--rose-line)] bg-white/50 px-8 pt-20 pb-12 text-center shadow-[0_14px_34px_-22px_rgba(94,72,69,0.2)]">
+              <div class="flex flex-col items-center">
+                <p class="rose-caps">ТАЇНСТВО ХРЕЩЕННЯ</p>
+                <p class="rose-figure mt-5 text-[2.9rem] leading-none">12:00</p>
+                <p class="rose-caps mt-3">09 СІЧНЯ</p>
+
+                <span class="my-7 block h-px w-11 bg-[var(--rose-line)]"></span>
+
+                <p class="min-h-[2.8rem] flex items-center justify-center text-[1rem] font-medium uppercase leading-snug tracking-[0.14em] text-[var(--rose-ink)]">
+                  ЦЕРКВА СВ. АРХІСТРАТИГА МИХАЇЛА
+                </p>
+                <p class="mt-2 max-w-[240px] text-[0.9rem] leading-[1.65] text-[var(--rose-ink-soft)]">
+                  вул. 15-го Квітня, 1, Тернопіль
+                </p>
+              </div>
+
+              <a
+                href="https://maps.app.goo.gl/XgyQzVpBu2hgoBfVA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rose-caps mt-8 border-b border-[var(--rose-line)] pb-1 !text-[0.68rem] transition-colors duration-300 hover:border-[var(--rose-ink)] hover:!text-[var(--rose-ink)]"
+              >
+                ПРОКЛАСТИ МАРШРУТ
+              </a>
+            </div>
+
+            <!-- Центральний декоративний бантик між арками -->
+            <div class="reveal flex flex-col items-center justify-center gap-4 px-1" aria-hidden="true" style="transition-delay: 0.15s;">
+              <span class="h-14 w-px bg-[var(--rose-line)]/70"></span>
+              <svg
+                class="w-12 text-[var(--rose-grad-from)]"
+                viewBox="0 0 64 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M32 15 C25 4, 11 2, 10 10 C9.5 17, 20 19, 32 15 Z"></path>
+                <path d="M32 15 C39 4, 53 2, 54 10 C54.5 17, 44 19, 32 15 Z"></path>
+                <path d="M30.8 16.5 C29 21, 27.5 24.5, 22 30.5"></path>
+                <path d="M33.2 16.5 C35 21, 36.5 24.5, 42 30.5"></path>
+                <ellipse cx="32" cy="15.2" rx="2.4" ry="2.8"></ellipse>
+              </svg>
+              <span class="h-14 w-px bg-[var(--rose-line)]/70"></span>
+            </div>
+
+            <!-- Права арка: Святкування -->
+            <div class="reveal desktop-arch-card rose-arch flex flex-col items-center justify-between border border-[var(--rose-line)] bg-white/50 px-8 pt-20 pb-12 text-center shadow-[0_14px_34px_-22px_rgba(94,72,69,0.2)]" style="transition-delay: 0.2s;">
+              <div class="flex flex-col items-center">
+                <p class="rose-caps">СВЯТКУВАННЯ</p>
+                <p class="rose-figure mt-5 text-[2.9rem] leading-none">16:00</p>
+                <p class="rose-caps mt-3">09 СІЧНЯ</p>
+
+                <span class="my-7 block h-px w-11 bg-[var(--rose-line)]"></span>
+
+                <p class="min-h-[2.8rem] flex items-center justify-center text-[1rem] font-medium uppercase leading-snug tracking-[0.14em] text-[var(--rose-ink)]">
+                  РЕСТОРАН «МРІЯ»
+                </p>
+                <p class="mt-2 max-w-[240px] text-[0.9rem] leading-[1.65] text-[var(--rose-ink-soft)]">
+                  вул. Грушевського, 5, Великі Бірки
+                </p>
+              </div>
+
+              <a
+                href="https://www.google.com/maps?sca_esv=b1338ee5f76711e0&udm&fvr=1&pvq=CgwvZy8xcHAydmZsZ2QiDgoI0LzRgNGW0Y8QAhgDiQGPKetStbjvwg&lqi=CiDQvNGA0ZbRjyDQstC10LvQuNC60ZYg0LHRltGA0LrQuEjMk5ut1JWAgAhaMBAAGAAYARgCIiDQvNGA0ZbRjyDQstC10LvQuNC60ZYg0LHRltGA0LrQuCoECAIQAJIBCnJlc3RhdXJhbnQ&vet=10CAAQoqAOahcKEwjg4Y6W3NiYAxUAAAAAHQAAAAAQFg..i&cs=1&um=1&ie=UTF-8&fb=1&gl=ua&sa=X&ftid=0x4731cca59fd3896f:0xc2efb8b552eb298f"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rose-caps mt-8 border-b border-[var(--rose-line)] pb-1 !text-[0.68rem] transition-colors duration-300 hover:border-[var(--rose-ink)] hover:!text-[var(--rose-ink)]"
+              >
+                ПРОКЛАСТИ МАРШРУТ
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           СЕКЦІЯ 3: DRESS CODE (ФІНАЛЬНА СЕКЦІЯ)
+           ===================================================== -->
+      <section class="px-6 pt-2 pb-16 md:pb-24 text-center">
+        <h2 class="reveal rose-title mb-3 text-center">
+          Dress code
+        </h2>
+
+        <p class="reveal mx-auto mb-10 md:mb-12 max-w-[300px] md:max-w-[420px] text-[0.95rem] md:text-[1.02rem] leading-[1.85] text-[var(--rose-ink-soft)]">
+          Нам буде дуже приємно, якщо ви підтримаєте кольорову гаму та дрес-код свята:
+        </p>
+
+        <!-- 4 круглі шовкові кола з перекриттям -->
+        <div class="flex justify-center pt-2" role="img" aria-label="Палітра пастельних шовкових кольорів">
+          <div
+            class="reveal silk-circle silk-white"
+            style="transition-delay: 0.05s;"
+            title="Білий шовк"
+          ></div>
+          <div
+            class="reveal silk-circle silk-milk -ml-[18px]"
+            style="transition-delay: 0.14s;"
+            title="Молочний шовк"
+          ></div>
+          <div
+            class="reveal silk-circle silk-pink -ml-[18px]"
+            style="transition-delay: 0.23s;"
+            title="Ніжно-рожевий шовк"
+          ></div>
+          <div
+            class="reveal silk-circle silk-blush -ml-[18px]"
+            style="transition-delay: 0.32s;"
+            title="Пудровий шовк"
+          ></div>
+        </div>
+
+        <!-- Підпис під палітрою -->
+        <p
+          class="reveal rose-caps mx-auto mt-8 max-w-[320px] text-center !text-[0.68rem] md:!text-[0.74rem] !tracking-[0.3em] leading-[2]"
+          style="transition-delay: 0.2s;"
+        >
+          ПАСТЕЛЬНІ КОЛЬОРИ
+        </p>
+      </section>
+
+      <!-- =====================================================
+           ДЕЛІКАТНИЙ ФУТЕР ДЛЯ ЗАВЕРШЕНОСТІ СТОРІНКИ
+           ===================================================== -->
+      <footer class="reveal px-6 pb-14 md:pb-20 text-center">
+        <div class="mx-auto flex max-w-[240px] items-center justify-center gap-4">
+          <span class="h-px flex-1 bg-[var(--rose-line)]/70"></span>
+          <span class="rose-caps !text-[0.66rem] !tracking-[0.3em]">09 · 01 · 2027</span>
+          <span class="h-px flex-1 bg-[var(--rose-line)]/70"></span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. АУДІОПЛЕЄР + НІЖНА МЕЛОДІЯ МУЗИЧНОЇ СКРИНЬКИ (FALLBACK)
+         ========================================================= */
+      const audioEl = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('music-toggle-btn');
+
+      let isPlaying = false;
+      let usingFallback = false;
+
+      let audioCtx = null;
+      let masterGain = null;
+      let melodyTimer = null;
+      let noteIndex = 0;
+
+      // Ніжна пентатонічна колискова (Гц)
+      const LULLABY_NOTES = [
+        349.23, // F4
+        440.00, // A4
+        523.25, // C5
+        587.33, // D5
+        523.25, // C5
+        440.00, // A4
+        392.00, // G4
+        440.00, // A4
+        349.23, // F4
+        293.66, // D4
+        349.23, // F4
+        440.00, // A4
+        523.25, // C5
+        698.46, // F5
+        523.25, // C5
+        440.00  // A4
+      ];
+
+      function updateMusicButtonUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          musicBtn.classList.remove('is-paused');
+          musicBtn.classList.add('is-playing');
+        } else {
+          musicBtn.classList.remove('is-playing');
+          musicBtn.classList.add('is-paused');
+        }
+      }
+
+      function playMusicBoxNote(freq) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+        overtoneGain.gain.setValueAtTime(0.08, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc.connect(noteGain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.5);
+        overtone.stop(now + 2.5);
+      }
+
+      function startFallbackLullaby() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.55, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          usingFallback = true;
+          updateMusicButtonUI(true);
+
+          if (melodyTimer) clearInterval(melodyTimer);
+          playMusicBoxNote(LULLABY_NOTES[noteIndex % LULLABY_NOTES.length]);
+          noteIndex++;
+
+          melodyTimer = setInterval(() => {
+            if (!isPlaying) return;
+            playMusicBoxNote(LULLABY_NOTES[noteIndex % LULLABY_NOTES.length]);
+            noteIndex++;
+          }, 950);
+        } catch (err) {
+          console.warn('Web Audio API недоступний:', err);
+        }
+      }
+
+      function stopFallbackLullaby() {
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend();
+        }
+        updateMusicButtonUI(false);
+      }
+
+      function startMusic() {
+        if (usingFallback) {
+          startFallbackLullaby();
+          return;
+        }
+
+        if (audioEl) {
+          audioEl.volume = 0.20;
+          const playPromise = audioEl.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                usingFallback = false;
+                updateMusicButtonUI(true);
+              })
+              .catch(() => {
+                // Якщо music.mp3 відсутній або не завантажився — без помилок вмикаємо музичну скриньку
+                startFallbackLullaby();
+              });
+          } else {
+            updateMusicButtonUI(true);
+          }
+        } else {
+          startFallbackLullaby();
+        }
+      }
+
+      function pauseMusic() {
+        if (usingFallback) {
+          stopFallbackLullaby();
+        } else if (audioEl) {
+          audioEl.pause();
+          updateMusicButtonUI(false);
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pauseMusic();
+        } else {
+          startMusic();
+        }
+      });
+
+      /* =========================================================
+         2. ВІДКРИТТЯ ЗАПРОШЕННЯ (СТАРТОВИЙ ЕКРАН)
+         ========================================================= */
+      const entryOverlay = document.getElementById('entry-overlay');
+      const openBtn = document.getElementById('open-invitation-btn');
+
+      openBtn.addEventListener('click', () => {
+        entryOverlay.classList.add('is-hidden');
+        document.body.classList.remove('is-locked');
+        document.body.classList.add('is-opened');
+
+        // Гарантований запуск музики в межах взаємодії користувача
+        startMusic();
+      });
+
+      /* =========================================================
+         3. АНІМАЦІЯ ПОЯВИ ЕЛЕМЕНТІВ ПРИ ПРОКРУТЦІ
+         ========================================================= */
+      function initScrollReveal() {
+        const revealItems = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          revealItems.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -20px 0px'
+          }
+        );
+
+        revealItems.forEach((el) => observer.observe(el));
+      }
+
+      window.addEventListener('DOMContentLoaded', initScrollReveal);
+    })();
+  </script>
+</body>
+</html>
