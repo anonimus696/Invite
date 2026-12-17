@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Запрошення на хрестини — Мії</title>
+  <title>Запрошення на хрестини — Мія</title>
 
-  <!-- Google Fonts: Jost (300, 400, 500) та Great Vibes (з підтримкою кирилиці) -->
+  <!-- Google Fonts: Jost (300, 400, 500), Great Vibes (з кирилицею) та Cormorant Garamond (300, 400) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap&subset=cyrillic"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap&subset=cyrillic"
     rel="stylesheet"
   />
 
@@ -18,17 +18,18 @@
 
   <style>
     :root {
-      --rose-paper: #FAF5F2;
-      --rose-paper-deep: #F3E6E0;
-      --rose-ink: #5E4845;
-      --rose-ink-soft: #856E6A;
-      --rose-line: #D8C3BC;
-      --rose-grad-from: #B88E84;
-      --rose-grad-mid: #D7A899;
-      --rose-grad-to: #EBD2C5;
+      --rose-paper: #faf4f1;
+      --rose-paper-deep: #f2e5e0;
+      --rose-ink: #5e4845;
+      --rose-ink-soft: #856d69;
+      --rose-line: #d6beb7;
+      --rose-grad-from: #b68a80;
+      --rose-grad-mid: #d7a698;
+      --rose-grad-to: #ecd0c5;
 
       --font-jost: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
     }
 
     * {
@@ -52,7 +53,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Блокування прокрутки, поки відкрито стартовий екран */
+    /* Блокування прокрутки, поки відкрито стартовий екран-конверт */
     body.is-locked {
       overflow: hidden;
       height: 100svh;
@@ -78,14 +79,14 @@
     .rose-title {
       font-family: var(--font-script);
       font-weight: 400;
-      font-size: clamp(2.7rem, 11vw, 3.6rem);
+      font-size: clamp(2.8rem, 11vw, 3.8rem);
       line-height: 1.25;
       color: var(--rose-ink);
-      padding: 0.25em 0.4em;
+      padding: 0.2em 0.4em;
     }
 
     .rose-arch {
-      border-radius: 160px 160px 0 0;
+      border-radius: 155px 155px 0 0;
     }
 
     /* Плавний перехід фону між Hero та Location */
@@ -94,10 +95,10 @@
       background-image: linear-gradient(
         to bottom,
         var(--rose-paper-deep) 0px,
-        #F5EAE5 100px,
-        #F7EEEA 210px,
-        #F9F2EE 330px,
-        var(--rose-paper) 480px
+        #f4e8e3 90px,
+        #f6ece7 190px,
+        #f8f0ec 300px,
+        var(--rose-paper) 440px
       );
     }
 
@@ -132,11 +133,11 @@
     }
 
     .hero-delay-1 { transition-delay: 0.12s; }
-    .hero-delay-2 { transition-delay: 0.30s; }
-    .hero-delay-3 { transition-delay: 0.48s; }
-    .hero-delay-4 { transition-delay: 0.66s; }
-    .hero-delay-5 { transition-delay: 0.84s; }
-    .hero-delay-6 { transition-delay: 1.05s; }
+    .hero-delay-2 { transition-delay: 0.28s; }
+    .hero-delay-3 { transition-delay: 0.44s; }
+    .hero-delay-4 { transition-delay: 0.60s; }
+    .hero-delay-5 { transition-delay: 0.76s; }
+    .hero-delay-6 { transition-delay: 0.96s; }
 
     /* Анімація появи при скролі (IntersectionObserver) */
     .reveal {
@@ -207,7 +208,7 @@
     @keyframes arrowBounce {
       0%, 100% {
         transform: translateY(0);
-        opacity: 0.65;
+        opacity: 0.6;
       }
       50% {
         transform: translateY(6px);
@@ -217,6 +218,31 @@
 
     .scroll-arrow-anim {
       animation: arrowBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Цифри зворотного відліку */
+    .countdown-num {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.6rem, 10vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums tabular-nums;
+      background-image: linear-gradient(135deg, var(--rose-ink) 0%, var(--rose-grad-from) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .countdown-label {
+      font-family: var(--font-jost);
+      font-weight: 500;
+      font-size: clamp(0.56rem, 1.8vw, 0.7rem);
+      letter-spacing: 0.22em;
+      margin-right: -0.22em;
+      text-transform: uppercase;
+      color: var(--rose-ink-soft);
+      margin-top: 0.65rem;
     }
 
     /* =========================================================
@@ -314,7 +340,6 @@
     aria-modal="true"
     aria-label="Відкрити запрошення"
   >
-    <!-- На мобільному займає весь простір, на ПК — витончена картка-конверт із рамкою -->
     <div
       class="relative flex w-full max-w-[360px] flex-col items-center py-10 px-6 md:max-w-[440px] md:rounded-sm md:border md:border-[var(--rose-line)] md:bg-white/45 md:px-12 md:py-14 md:shadow-[0_24px_60px_-28px_rgba(94,72,69,0.22)] md:backdrop-blur-md"
     >
@@ -348,14 +373,14 @@
         class="uppercase text-[var(--rose-ink-soft)]"
         style="font-weight: 500; font-size: 0.7rem; letter-spacing: 0.3em; margin-right: -0.3em;"
       >
-        Запрошення на хрестини
+        ЗАПРОШЕННЯ НА ХРЕСТИНИ
       </p>
 
       <p
         class="leading-[1.15] text-[var(--rose-ink)]"
         style="
           font-family: var(--font-script);
-          font-size: clamp(3.4rem, 15vw, 4.6rem);
+          font-size: clamp(3.6rem, 15vw, 4.8rem);
           margin-top: 0.35rem;
           padding: 0.25em 0.6em 0.15em;
         "
@@ -396,8 +421,9 @@
 
     <!-- =======================================================
          СЕКЦІЯ 1: ГОЛОВНИЙ ЕКРАН (HERO)
+         Щільний нижній відступ для плавного переходу до "Дорогі гості!"
          ======================================================= -->
-    <section class="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--rose-paper)] py-16 md:py-20">
+    <section class="relative flex min-h-[96svh] md:min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--rose-paper)] pt-14 pb-8 md:py-16">
       <!-- Радіальне світло по центру та м'який вертикальний градієнт -->
       <div
         class="pointer-events-none absolute inset-0"
@@ -415,16 +441,17 @@
       ></div>
 
       <!-- Центральна композиція -->
-      <div class="relative z-10 flex w-full max-w-[460px] md:max-w-[640px] flex-col items-center px-8 text-center text-[var(--rose-ink)]">
+      <div class="relative z-10 flex w-full max-w-[480px] md:max-w-[660px] flex-col items-center px-6 text-center text-[var(--rose-ink)]">
 
         <!-- Заголовок "hello" + "baby" -->
         <div class="hero-anim hero-delay-1 relative inline-flex flex-col items-end">
           <span
-            class="relative z-10 block leading-none text-[var(--rose-ink)]"
+            class="relative z-10 block text-[var(--rose-ink)]"
             style="
               font-family: var(--font-script);
-              font-size: clamp(3rem, 14vw, 5.4rem);
-              margin-bottom: -0.18em;
+              font-size: clamp(3.8rem, calc(min(100vw, 480px) * 0.22), 6.2rem);
+              line-height: 0.88;
+              margin-bottom: -0.04em;
               padding-top: 0.35em;
               margin-top: -0.35em;
               padding-bottom: 0.1em;
@@ -436,12 +463,13 @@
             hello
           </span>
           <h1
-            class="block lowercase leading-[0.95]"
+            class="block lowercase"
             style="
               font-family: var(--font-jost);
               font-weight: 400;
-              font-size: clamp(4.8rem, 24vw, 9.2rem);
-              letter-spacing: -0.01em;
+              font-size: clamp(5.8rem, calc(min(100vw, 480px) * 0.39), 10.2rem);
+              line-height: 0.9;
+              letter-spacing: -0.02em;
               color: transparent;
               background-image: linear-gradient(90deg, var(--rose-grad-from) 0%, var(--rose-grad-mid) 55%, var(--rose-grad-to) 100%);
               -webkit-background-clip: text;
@@ -457,10 +485,10 @@
           class="hero-anim hero-delay-2 uppercase text-[var(--rose-ink-soft)]"
           style="
             font-weight: 500;
-            font-size: clamp(0.64rem, 2.2vw, 0.82rem);
-            letter-spacing: 0.3em;
-            margin-right: -0.3em;
-            margin-top: clamp(1.5rem, 4.5vh, 2.5rem);
+            font-size: clamp(0.68rem, calc(min(100vw, 480px) * 0.028), 0.86rem);
+            letter-spacing: 0.28em;
+            margin-right: -0.28em;
+            margin-top: clamp(1.9rem, 5vh, 2.8rem);
           "
         >
           ЗАПРОШУЄМО НА ХРЕСТИНИ
@@ -468,12 +496,12 @@
 
         <!-- Каліграфічне ім'я донечки -->
         <p
-          class="hero-anim hero-delay-3 leading-[1.12] text-[var(--rose-ink)]"
+          class="hero-anim hero-delay-3 leading-[1.08] text-[var(--rose-ink)]"
           style="
             font-family: var(--font-script);
-            font-size: clamp(3.3rem, 13vw, 5rem);
-            margin-top: clamp(0.75rem, 2.5vh, 1.5rem);
-            padding: 0.25em 0.8em 0.12em;
+            font-size: clamp(3.8rem, calc(min(100vw, 480px) * 0.19), 5.4rem);
+            margin-top: clamp(1.1rem, 3.2vh, 1.9rem);
+            padding: 0.22em 0.8em 0.12em;
             margin-left: -0.8em;
             margin-right: -0.8em;
           "
@@ -483,21 +511,21 @@
 
         <!-- Сітка дати і часу (3 колонки: 1fr auto 1fr) -->
         <div
-          class="hero-anim hero-delay-4 grid w-full max-w-[20rem] md:max-w-[23rem] items-center"
+          class="hero-anim hero-delay-4 grid w-full max-w-[21rem] md:max-w-[24rem] items-center"
           style="
             grid-template-columns: 1fr auto 1fr;
-            column-gap: clamp(1rem, 4vw, 1.8rem);
-            margin-top: clamp(1.2rem, 3.8vh, 2.2rem);
+            column-gap: clamp(1.1rem, 4.2vw, 1.9rem);
+            margin-top: clamp(1.9rem, 4.8vh, 2.7rem);
           "
         >
           <!-- Місяць -->
           <div class="flex flex-col items-stretch">
             <span class="h-px bg-[var(--rose-line)]"></span>
             <span
-              class="block py-[0.9em] uppercase leading-none text-[var(--rose-ink-soft)]"
+              class="block py-[0.95em] uppercase leading-none text-[var(--rose-ink-soft)]"
               style="
                 font-weight: 500;
-                font-size: clamp(0.64rem, 2.2vw, 0.8rem);
+                font-size: clamp(0.68rem, 2.3vw, 0.84rem);
                 letter-spacing: 0.24em;
                 margin-right: -0.24em;
               "
@@ -512,7 +540,7 @@
             class="leading-none text-[var(--rose-ink)]"
             style="
               font-weight: 300;
-              font-size: clamp(2.6rem, 10vw, 4rem);
+              font-size: clamp(3.2rem, calc(min(100vw, 480px) * 0.155), 4.4rem);
               letter-spacing: -0.01em;
             "
           >
@@ -523,10 +551,10 @@
           <div class="flex flex-col items-stretch">
             <span class="h-px bg-[var(--rose-line)]"></span>
             <span
-              class="block py-[0.9em] uppercase leading-none text-[var(--rose-ink-soft)]"
+              class="block py-[0.95em] uppercase leading-none text-[var(--rose-ink-soft)]"
               style="
                 font-weight: 500;
-                font-size: clamp(0.64rem, 2.2vw, 0.8rem);
+                font-size: clamp(0.68rem, 2.3vw, 0.84rem);
                 letter-spacing: 0.24em;
                 margin-right: -0.24em;
               "
@@ -540,12 +568,12 @@
         <!-- Локація внизу першого екрану -->
         <div
           class="hero-anim hero-delay-5 flex flex-col items-center uppercase text-[var(--rose-ink-soft)]"
-          style="margin-top: clamp(1.4rem, 4vh, 2.3rem);"
+          style="margin-top: clamp(1.9rem, 4.8vh, 2.6rem);"
         >
           <span
             style="
               font-weight: 500;
-              font-size: clamp(0.62rem, 2.1vw, 0.8rem);
+              font-size: clamp(0.66rem, 2.2vw, 0.84rem);
               letter-spacing: 0.22em;
               margin-right: -0.22em;
             "
@@ -555,10 +583,10 @@
           <span
             style="
               font-weight: 500;
-              font-size: clamp(0.6rem, 2vw, 0.76rem);
+              font-size: clamp(0.62rem, 2vw, 0.78rem);
               letter-spacing: 0.3em;
               margin-right: -0.3em;
-              margin-top: 0.65em;
+              margin-top: 0.7em;
             "
           >
             ТЕРНОПІЛЬ
@@ -566,8 +594,8 @@
         </div>
       </div>
 
-      <!-- Мінімалістична стрілочка вниз по центру (відображається на ПК) -->
-      <div class="hidden md:flex justify-center absolute inset-x-0 bottom-10 z-10 pointer-events-none">
+      <!-- Мінімалістична стрілочка вниз по центру (відображається лише на ПК) -->
+      <div class="hidden md:flex justify-center absolute inset-x-0 bottom-8 z-10 pointer-events-none">
         <a
           href="#location-section"
           aria-label="Перейти до локацій"
@@ -596,13 +624,14 @@
 
       <!-- =====================================================
            СЕКЦІЯ 2: ПРИВІТАННЯ ТА LOCATION
+           Мінімальний верхній відступ для щільного переходу після Hero
            ===================================================== -->
-      <section id="location-section" class="w-full pt-6 md:pt-14">
-        <div class="mx-auto max-w-[540px] px-8 pt-2 text-center">
+      <section id="location-section" class="w-full pt-2 md:pt-8">
+        <div class="mx-auto max-w-[540px] px-8 pt-1 text-center">
           <!-- Бантик + Дорогі гості -->
           <div class="reveal">
             <svg
-              class="mx-auto mb-7 w-[84px] md:w-[92px] text-[var(--rose-grad-from)]"
+              class="mx-auto mb-6 w-[84px] md:w-[92px] text-[var(--rose-grad-from)]"
               viewBox="0 0 64 32"
               fill="none"
               stroke="currentColor"
@@ -626,13 +655,13 @@
             Запрошуємо вас розділити з нами радість хрещення нашої донечки
           </p>
 
-          <h2 class="reveal rose-title mt-10 md:mt-14 mb-6 md:mb-10 text-center">
-            Location
+          <h2 class="reveal rose-title mt-9 md:mt-12 mb-6 md:mb-10 text-center">
+            location
           </h2>
         </div>
 
         <!-- МОБІЛЬНА ВЕРСІЯ (< 768px): ОДНА ВЕРТИКАЛЬНА АРКА -->
-        <div class="px-7 pb-16 md:hidden">
+        <div class="px-7 pb-14 md:hidden">
           <div class="reveal rose-arch mx-auto w-full max-w-[320px] border border-[var(--rose-line)] bg-white/45 px-7 pt-16 pb-11 text-center">
 
             <!-- Блок 1: Таїнство хрещення -->
@@ -710,7 +739,7 @@
         </div>
 
         <!-- ДЕСКТОПНА ВЕРСІЯ (>= 768px): ДВІ СИМЕТРИЧНІ АРКИ ПОРУЧ ІЗ БАНТИКОМ ПО ЦЕНТРУ -->
-        <div class="hidden md:block px-8 pb-24">
+        <div class="hidden md:block px-8 pb-20">
           <div
             class="mx-auto grid max-w-[820px] items-stretch gap-x-8"
             style="grid-template-columns: 1fr auto 1fr;"
@@ -794,11 +823,11 @@
       </section>
 
       <!-- =====================================================
-           СЕКЦІЯ 3: DRESS CODE (ФІНАЛЬНА СЕКЦІЯ)
+           СЕКЦІЯ 3: DRESS CODE
            ===================================================== -->
-      <section class="px-6 pt-2 pb-16 md:pb-24 text-center">
+      <section class="px-6 pt-2 pb-14 md:pb-20 text-center">
         <h2 class="reveal rose-title mb-3 text-center">
-          Dress code
+          dress code
         </h2>
 
         <p class="reveal mx-auto mb-10 md:mb-12 max-w-[300px] md:max-w-[420px] text-[0.95rem] md:text-[1.02rem] leading-[1.85] text-[var(--rose-ink-soft)]">
@@ -839,15 +868,76 @@
       </section>
 
       <!-- =====================================================
-           ДЕЛІКАТНИЙ ФУТЕР ДЛЯ ЗАВЕРШЕНОСТІ СТОРІНКИ
+           СЕКЦІЯ 4: ЖИВИЙ ЗВОРОТНИЙ ВІДЛІК ДО СВЯТА
            ===================================================== -->
-      <footer class="reveal px-6 pb-14 md:pb-20 text-center">
-        <div class="mx-auto flex max-w-[240px] items-center justify-center gap-4">
-          <span class="h-px flex-1 bg-[var(--rose-line)]/70"></span>
-          <span class="rose-caps !text-[0.66rem] !tracking-[0.3em]">09 · 01 · 2027</span>
-          <span class="h-px flex-1 bg-[var(--rose-line)]/70"></span>
+      <section class="reveal px-5 pt-2 pb-20 md:pb-28 text-center" aria-label="Зворотний відлік до свята">
+        <!-- Тонкий декоративний розділювач із бантиком -->
+        <div class="mx-auto mb-9 flex max-w-[260px] md:max-w-[340px] items-center justify-center gap-4" aria-hidden="true">
+          <span class="h-px flex-1 bg-[var(--rose-line)]/80"></span>
+          <svg
+            class="w-10 flex-shrink-0 text-[var(--rose-grad-from)]"
+            viewBox="0 0 64 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M32 15 C25 4, 11 2, 10 10 C9.5 17, 20 19, 32 15 Z"></path>
+            <path d="M32 15 C39 4, 53 2, 54 10 C54.5 17, 44 19, 32 15 Z"></path>
+            <path d="M30.8 16.5 C29 21, 27.5 24.5, 22 30.5"></path>
+            <path d="M33.2 16.5 C35 21, 36.5 24.5, 42 30.5"></path>
+            <ellipse cx="32" cy="15.2" rx="2.4" ry="2.8"></ellipse>
+          </svg>
+          <span class="h-px flex-1 bg-[var(--rose-line)]/80"></span>
         </div>
-      </footer>
+
+        <p class="rose-caps !text-[0.72rem] md:!text-[0.8rem] !tracking-[0.3em] mb-8 md:mb-10">
+          ДО СВЯТА ЗАЛИШИЛОСЬ
+        </p>
+
+        <!-- Сітка зворотного відліку (4 колонки з делікатними розділювачами) -->
+        <div
+          id="countdown-grid"
+          class="mx-auto grid max-w-[380px] md:max-w-[600px] grid-cols-4 items-center"
+        >
+          <!-- Дні -->
+          <div class="relative flex flex-col items-center px-1 md:px-3">
+            <span id="cd-days" class="countdown-num">00</span>
+            <span id="cd-days-label" class="countdown-label">днів</span>
+            <span class="pointer-events-none absolute right-0 top-1/2 h-9 md:h-12 w-px -translate-y-1/2 bg-[var(--rose-line)]/65" aria-hidden="true"></span>
+          </div>
+
+          <!-- Години -->
+          <div class="relative flex flex-col items-center px-1 md:px-3">
+            <span id="cd-hours" class="countdown-num">00</span>
+            <span id="cd-hours-label" class="countdown-label">годин</span>
+            <span class="pointer-events-none absolute right-0 top-1/2 h-9 md:h-12 w-px -translate-y-1/2 bg-[var(--rose-line)]/65" aria-hidden="true"></span>
+          </div>
+
+          <!-- Хвилини -->
+          <div class="relative flex flex-col items-center px-1 md:px-3">
+            <span id="cd-minutes" class="countdown-num">00</span>
+            <span id="cd-minutes-label" class="countdown-label">хвилин</span>
+            <span class="pointer-events-none absolute right-0 top-1/2 h-9 md:h-12 w-px -translate-y-1/2 bg-[var(--rose-line)]/65" aria-hidden="true"></span>
+          </div>
+
+          <!-- Секунди -->
+          <div class="relative flex flex-col items-center px-1 md:px-3">
+            <span id="cd-seconds" class="countdown-num">00</span>
+            <span id="cd-seconds-label" class="countdown-label">секунд</span>
+          </div>
+        </div>
+
+        <!-- Повідомлення, коли настане день свята -->
+        <p
+          id="countdown-done"
+          class="hidden mx-auto max-w-[420px] text-[1.45rem] md:text-[1.8rem] leading-relaxed text-[var(--rose-ink)]"
+          style="font-family: var(--font-serif); font-weight: 400;"
+        >
+          Сьогодні особливий день — хрестини нашої Мії!
+        </p>
+      </section>
 
     </div>
   </main>
@@ -857,7 +947,7 @@
       'use strict';
 
       /* =========================================================
-         1. АУДІОПЛЕЄР + НІЖНА МЕЛОДІЯ МУЗИЧНОЇ СКРИНЬКИ (FALLBACK)
+         1. АУДІОПЛЕЄР (ГУЧНІСТЬ 20%) + МЕЛОДІЯ МУЗИЧНОЇ СКРИНЬКИ
          ========================================================= */
       const audioEl = document.getElementById('bgMusic');
       const musicBtn = document.getElementById('music-toggle-btn');
@@ -872,22 +962,10 @@
 
       // Ніжна пентатонічна колискова (Гц)
       const LULLABY_NOTES = [
-        349.23, // F4
-        440.00, // A4
-        523.25, // C5
-        587.33, // D5
-        523.25, // C5
-        440.00, // A4
-        392.00, // G4
-        440.00, // A4
-        349.23, // F4
-        293.66, // D4
-        349.23, // F4
-        440.00, // A4
-        523.25, // C5
-        698.46, // F5
-        523.25, // C5
-        440.00  // A4
+        349.23, 440.00, 523.25, 587.33,
+        523.25, 440.00, 392.00, 440.00,
+        349.23, 293.66, 349.23, 440.00,
+        523.25, 698.46, 523.25, 440.00
       ];
 
       function updateMusicButtonUI(playing) {
@@ -918,7 +996,7 @@
         overtoneGain.gain.setValueAtTime(0.08, now);
 
         noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+        noteGain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
         noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
 
         osc.connect(noteGain);
@@ -940,7 +1018,7 @@
           if (!audioCtx) {
             audioCtx = new AudioContextClass();
             masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.55, audioCtx.currentTime);
+            masterGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
             masterGain.connect(audioCtx.destination);
           }
 
@@ -983,7 +1061,7 @@
         }
 
         if (audioEl) {
-          audioEl.volume = 0.20;
+          audioEl.volume = 0.2; // 20% гучності
           const playPromise = audioEl.play();
           if (playPromise !== undefined) {
             playPromise
@@ -992,7 +1070,6 @@
                 updateMusicButtonUI(true);
               })
               .catch(() => {
-                // Якщо music.mp3 відсутній або не завантажився — без помилок вмикаємо музичну скриньку
                 startFallbackLullaby();
               });
           } else {
@@ -1030,13 +1107,73 @@
         entryOverlay.classList.add('is-hidden');
         document.body.classList.remove('is-locked');
         document.body.classList.add('is-opened');
-
-        // Гарантований запуск музики в межах взаємодії користувача
         startMusic();
       });
 
       /* =========================================================
-         3. АНІМАЦІЯ ПОЯВИ ЕЛЕМЕНТІВ ПРИ ПРОКРУТЦІ
+         3. ЖИВИЙ ЗВОРОТНИЙ ВІДЛІК ДО 9 СІЧНЯ 2027, 12:00 (КИЇВ)
+         ========================================================= */
+      const targetTimestamp = new Date('2027-01-09T12:00:00+02:00').getTime();
+
+      const countdownGrid = document.getElementById('countdown-grid');
+      const countdownDone = document.getElementById('countdown-done');
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+
+      const daysLabelEl = document.getElementById('cd-days-label');
+      const hoursLabelEl = document.getElementById('cd-hours-label');
+      const minutesLabelEl = document.getElementById('cd-minutes-label');
+      const secondsLabelEl = document.getElementById('cd-seconds-label');
+
+      // Правильне відмінювання українських числівників
+      function getUkrPlural(num, one, few, many) {
+        const mod100 = num % 100;
+        const mod10 = num % 10;
+        if (mod100 >= 11 && mod100 <= 14) return many;
+        if (mod10 === 1) return one;
+        if (mod10 >= 2 && mod10 <= 4) return few;
+        return many;
+      }
+
+      function padTwo(val) {
+        return String(val).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetTimestamp - now;
+
+        if (diff <= 0) {
+          if (countdownGrid) countdownGrid.classList.add('hidden');
+          if (countdownDone) countdownDone.classList.remove('hidden');
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = String(days);
+        hoursEl.textContent = padTwo(hours);
+        minutesEl.textContent = padTwo(minutes);
+        secondsEl.textContent = padTwo(seconds);
+
+        daysLabelEl.textContent = getUkrPlural(days, 'день', 'дні', 'днів');
+        hoursLabelEl.textContent = getUkrPlural(hours, 'година', 'години', 'годин');
+        minutesLabelEl.textContent = getUkrPlural(minutes, 'хвилина', 'хвилини', 'хвилин');
+        secondsLabelEl.textContent = getUkrPlural(seconds, 'секунда', 'секунди', 'секунд');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================================
+         4. АНІМАЦІЯ ПОЯВИ ЕЛЕМЕНТІВ ПРИ ПРОКРУТЦІ
          ========================================================= */
       function initScrollReveal() {
         const revealItems = document.querySelectorAll('.reveal');
@@ -1055,8 +1192,8 @@
             });
           },
           {
-            threshold: 0.12,
-            rootMargin: '0px 0px -20px 0px'
+            threshold: 0.1,
+            rootMargin: '0px 0px -15px 0px'
           }
         );
 
